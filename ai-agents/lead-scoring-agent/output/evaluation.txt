@@ -1,0 +1,7 @@
+exact category match: 15/20 = 75%
+lead_id category expected_category
+   L009      Hot              Warm
+   L013      Hot              Warm
+   L018      Hot              Warm
+   L005     Warm           Nurture
+   L015     Warm           Nurture

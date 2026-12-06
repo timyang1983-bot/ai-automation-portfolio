@@ -1,0 +1,51 @@
+[
+  {
+    "title": "TERRAVALE Brown Leather Messenger Bag",
+    "description": "TERRAVALE brown leather messenger bag with flap closure, two buckle straps, top handle and shoulder strap. Condition, size and shipping to be confirmed by seller.",
+    "category": "Leather Bags",
+    "item_specifics": {
+      "Brand": "TERRAVALE",
+      "Type": "Leather Messenger Bag",
+      "Color": "Brown",
+      "Material": "Leather"
+    },
+    "source_photo": "bag.jpg"
+  },
+  {
+    "title": "AURALIS AX-200 Black Over-Ear Headphones",
+    "description": "AURALIS AX-200 black over-ear headphones with adjustable headband and padded ear cups. Condition, size and shipping to be confirmed by seller.",
+    "category": "Headphones",
+    "item_specifics": {
+      "Brand": "AURALIS",
+      "Model": "AX-200",
+      "Type": "Headphones",
+      "Color": "Black"
+    },
+    "source_photo": "headphones.jpg"
+  },
+  {
+    "title": "Velox Runner Running Shoes",
+    "description": "White mesh upper with red accents, white midsole, and red outsole. Condition, size, and shipping to be confirmed by seller.",
+    "category": "Running Shoes",
+    "item_specifics": {
+      "Brand": "Velox",
+      "Model": "RUNNER",
+      "Type": "Running Shoes",
+      "Color": "White with Red",
+      "Material": "Mesh"
+    },
+    "source_photo": "sneakers.jpg"
+  },
+  {
+    "title": "Kronos Automatic Silver Watch",
+    "description": "This elegant silver watch features an automatic movement, a blue dial, and silver hands and hour markers. It is made in Switzerland. Condition, size and shipping to be confirmed by seller.",
+    "category": "Watches",
+    "item_specifics": {
+      "Brand": "Kronos",
+      "Type": "Watch",
+      "Color": "Silver",
+      "Material": "Metal"
+    },
+    "source_photo": "watch.jpg"
+  }
+]

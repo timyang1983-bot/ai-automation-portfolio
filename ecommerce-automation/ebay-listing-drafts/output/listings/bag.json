@@ -1,0 +1,66 @@
+{
+  "id": "bag",
+  "source_photo": "bag.jpg",
+  "status": "approved",
+  "validation_issues": [],
+  "notes": [
+    "model number not detected - seller may add it"
+  ],
+  "vision_extraction": {
+    "product_type": "Leather Messenger Bag",
+    "brand": "TERRARVALE",
+    "model": "",
+    "color": "Brown",
+    "material": "Leather",
+    "visible_text": [
+      "TERRARVALE"
+    ],
+    "notable_features": [
+      "Brown leather",
+      "Has a flap closure",
+      "Has a shoulder strap",
+      "Has a buckle closure",
+      "Has a handle"
+    ],
+    "confidence": "high"
+  },
+  "listing": {
+    "title": "TERRAVALE Brown Leather Messenger Bag",
+    "description": "TERRAVALE brown leather messenger bag with flap closure, two buckle straps, top handle and shoulder strap. Condition, size and shipping to be confirmed by seller.",
+    "suggested_category": "Leather Bags",
+    "item_specifics": {
+      "Brand": "TERRAVALE",
+      "Type": "Leather Messenger Bag",
+      "Color": "Brown",
+      "Material": "Leather"
+    }
+  },
+  "seller_must_provide": {
+    "price": null,
+    "condition": null,
+    "quantity": null,
+    "shipping_profile": null
+  },
+  "meta": {
+    "model": "qwen2.5-vl-3b-instruct",
+    "seconds": {
+      "vision": 7.1,
+      "listing": 4.1
+    },
+    "created": "2026-12-06T21:38:35"
+  },
+  "edits": [
+    {
+      "title": "TERRAVALE Brown Leather Messenger Bag",
+      "description": "TERRAVALE brown leather messenger bag with flap closure, two buckle straps, top handle and shoulder strap. Condition, size and shipping to be confirmed by seller.",
+      "set": [
+        "Brand=TERRAVALE"
+      ]
+    }
+  ],
+  "approval": {
+    "by": "demo-reviewer",
+    "at": "2026-12-06T21:39:50",
+    "override": null
+  }
+}

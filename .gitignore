@@ -1,0 +1,14 @@
+# Python virtual environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+
+# Local model weights (do not commit)
+*.gguf
+models/

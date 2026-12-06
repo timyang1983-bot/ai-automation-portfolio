@@ -1,0 +1,58 @@
+{
+  "id": "sneakers",
+  "source_photo": "sneakers.jpg",
+  "status": "approved",
+  "validation_issues": [],
+  "notes": [],
+  "vision_extraction": {
+    "product_type": "Running Shoes",
+    "brand": "Velox",
+    "model": "RUNNER",
+    "color": "White with Red",
+    "material": "Mesh",
+    "visible_text": [
+      "VELOX",
+      "RUNNER"
+    ],
+    "notable_features": [
+      "White mesh upper",
+      "Red accents",
+      "White laces",
+      "Red heel and toe cap",
+      "White midsole",
+      "Red outsole"
+    ],
+    "confidence": "high"
+  },
+  "listing": {
+    "title": "Velox Runner Running Shoes",
+    "description": "White mesh upper with red accents, white midsole, and red outsole. Condition, size, and shipping to be confirmed by seller.",
+    "suggested_category": "Running Shoes",
+    "item_specifics": {
+      "Brand": "Velox",
+      "Model": "RUNNER",
+      "Type": "Running Shoes",
+      "Color": "White with Red",
+      "Material": "Mesh"
+    }
+  },
+  "seller_must_provide": {
+    "price": null,
+    "condition": null,
+    "quantity": null,
+    "shipping_profile": null
+  },
+  "meta": {
+    "model": "qwen2.5-vl-3b-instruct",
+    "seconds": {
+      "vision": 7.1,
+      "listing": 3.9
+    },
+    "created": "2026-12-06T21:39:28"
+  },
+  "approval": {
+    "by": "demo-reviewer",
+    "at": "2026-12-06T21:39:50",
+    "override": null
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "headphones",
+  "source_photo": "headphones.jpg",
+  "status": "approved",
+  "validation_issues": [],
+  "notes": [],
+  "vision_extraction": {
+    "product_type": "Headphones",
+    "brand": "AURALIS",
+    "model": "AX-200",
+    "color": "Black",
+    "material": "Not specified",
+    "visible_text": [
+      "AURALIS",
+      "AX-200"
+    ],
+    "notable_features": [
+      "Over-ear design",
+      "Black color",
+      "Headband with adjustable strap",
+      "Cushioned ear cups",
+      "Not specified for wireless, noise cancelling, waterproof, cushioning or materials"
+    ],
+    "confidence": "high"
+  },
+  "listing": {
+    "title": "AURALIS AX-200 Black Over-Ear Headphones",
+    "description": "AURALIS AX-200 black over-ear headphones with adjustable headband and padded ear cups. Condition, size and shipping to be confirmed by seller.",
+    "suggested_category": "Headphones",
+    "item_specifics": {
+      "Brand": "AURALIS",
+      "Model": "AX-200",
+      "Type": "Headphones",
+      "Color": "Black"
+    }
+  },
+  "seller_must_provide": {
+    "price": null,
+    "condition": null,
+    "quantity": null,
+    "shipping_profile": null
+  },
+  "meta": {
+    "model": "qwen2.5-vl-3b-instruct",
+    "seconds": {
+      "vision": 22.6,
+      "listing": 5.2
+    },
+    "created": "2026-12-06T21:39:17"
+  },
+  "edits": [
+    {
+      "title": null,
+      "description": "AURALIS AX-200 black over-ear headphones with adjustable headband and padded ear cups. Condition, size and shipping to be confirmed by seller.",
+      "set": []
+    }
+  ],
+  "approval": {
+    "by": "demo-reviewer",
+    "at": "2026-12-06T21:39:50",
+    "override": null
+  }
+}

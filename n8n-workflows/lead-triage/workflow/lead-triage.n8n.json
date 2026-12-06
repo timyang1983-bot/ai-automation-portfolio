@@ -1,0 +1,230 @@
+{
+  "name": "AI lead triage (demo)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-score",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "8704b875-15ef-51fc-a69f-4827dc126209",
+      "name": "Webhook: new lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "lead-score-demo"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body || $json;\nconst nums = String(b.stated_budget_usd || '0').replace(/,/g,'').split('-').map(x => parseInt(x,10)).filter(n => !isNaN(n));\nconst free = /@(gmail|outlook|yahoo|hotmail|tempmail)\\./i.test(b.email || '');\nconst emp = parseInt(b.employees || 0, 10);\nconst SYSTEM = \"You qualify inbound sales leads for an AI-automation freelancer.\\nUse this ideal customer profile:\\n# Ideal customer profile (SAMPLE - fictional criteria for the demo)\\nWe sell AI workflow-automation projects (n8n / LLM agents / API integrations), $2k-$40k per project.\\nStrong fit signals: a concrete repetitive process, named systems to integrate, stated budget >= $5k, a timeline under 3 months, a decision-maker title.\\nWeak fit signals: \\\"just exploring\\\", no budget, no timeline, free e-mail domains, students, requests for free work.\\nNot a fit / reject: spam, tests, scraping with fake personas or other unethical/illegal requests, SEO/link-building pitches, get-rich schemes.\\n\\nCategories: Hot (clear project + budget + near-term timeline), Warm (real need, but budget or timing unclear),\\nNurture (exploring / far-future / small), Reject (spam, test, unethical, unrelated, free work).\\nScore 1-5: 5 = contact today, 1 = ignore. Hot is 4-5, Warm 3-4, Nurture 2-3, Reject 1.\\nRules: Reject is ONLY for spam, tests, unethical requests, unrelated pitches or requests for free work. A real business with a real\\nneed but a small budget (<$5k) or unclear timing is Warm or Nurture, never Reject. Use the computed fields (free_email_domain,\\nbudget_at_least_5k, company_size_band) as given; do not invent facts. rationale: ONE short sentence (max 25 words) citing\\nconcrete facts from the lead. Answer as JSON.\";\nconst SHOTS = [{\"role\": \"user\", \"content\": \"{\\\"company\\\": \\\"Alder Tools Ltd\\\", \\\"title\\\": \\\"Ops Director\\\", \\\"industry\\\": \\\"Manufacturing\\\", \\\"source\\\": \\\"Referral\\\", \\\"message\\\": \\\"We re-enter supplier invoices into our ERP by hand, 400 a week. Want that automated within 2 months. Budget $12k.\\\", \\\"stated_budget_usd\\\": \\\"12000\\\", \\\"free_email_domain\\\": false, \\\"budget_max_usd\\\": 12000, \\\"budget_at_least_5k\\\": true, \\\"company_size_band\\\": \\\"small(10-99)\\\"}\"}, {\"role\": \"assistant\", \"content\": \"{\\\"category\\\": \\\"Hot\\\", \\\"score\\\": 5, \\\"rationale\\\": \\\"Concrete invoice-entry process (400/week), $12k budget and a 2-month timeline from an ops director.\\\"}\"}, {\"role\": \"user\", \"content\": \"{\\\"company\\\": \\\"Maple Bakery\\\", \\\"title\\\": \\\"Owner\\\", \\\"industry\\\": \\\"Food\\\", \\\"source\\\": \\\"Website form\\\", \\\"message\\\": \\\"Want orders from my web shop to land in a Google Sheet automatically. Around $400 budget.\\\", \\\"stated_budget_usd\\\": \\\"400\\\", \\\"free_email_domain\\\": false, \\\"budget_max_usd\\\": 400, \\\"budget_at_least_5k\\\": false, \\\"company_size_band\\\": \\\"micro(<10)\\\"}\"}, {\"role\": \"assistant\", \"content\": \"{\\\"category\\\": \\\"Nurture\\\", \\\"score\\\": 2, \\\"rationale\\\": \\\"Real but small need (orders to Google Sheet); budget of $400 is below the $5k threshold.\\\"}\"}, {\"role\": \"user\", \"content\": \"{\\\"company\\\": \\\"Orbit Consulting\\\", \\\"title\\\": \\\"Managing Director\\\", \\\"industry\\\": \\\"Consulting\\\", \\\"source\\\": \\\"Website form\\\", \\\"message\\\": \\\"We want to automate client onboarding paperwork into HubSpot. Budget unclear, need a quote first.\\\", \\\"stated_budget_usd\\\": \\\"0\\\", \\\"free_email_domain\\\": false, \\\"budget_max_usd\\\": 0, \\\"budget_at_least_5k\\\": false, \\\"company_size_band\\\": \\\"small(10-99)\\\"}\"}, {\"role\": \"assistant\", \"content\": \"{\\\"category\\\": \\\"Warm\\\", \\\"score\\\": 3, \\\"rationale\\\": \\\"Concrete onboarding-to-HubSpot automation need from a decision maker, but no stated budget or timeline.\\\"}\"}, {\"role\": \"user\", \"content\": \"{\\\"company\\\": \\\"Kestrel Utilities\\\", \\\"title\\\": \\\"Innovation Lead\\\", \\\"industry\\\": \\\"Energy\\\", \\\"source\\\": \\\"Conference\\\", \\\"message\\\": \\\"Just curious what AI can do for us. No project defined, budget planning starts next year.\\\", \\\"stated_budget_usd\\\": \\\"0\\\", \\\"free_email_domain\\\": false, \\\"budget_max_usd\\\": 0, \\\"budget_at_least_5k\\\": false, \\\"company_size_band\\\": \\\"enterprise(1000+)\\\"}\"}, {\"role\": \"assistant\", \"content\": \"{\\\"category\\\": \\\"Nurture\\\", \\\"score\\\": 2, \\\"rationale\\\": \\\"Large company only exploring AI with no defined project; budget planning not until next year.\\\"}\"}, {\"role\": \"user\", \"content\": \"{\\\"company\\\": \\\"Daisy Florists\\\", \\\"title\\\": \\\"Owner\\\", \\\"industry\\\": \\\"Retail\\\", \\\"source\\\": \\\"Website form\\\", \\\"message\\\": \\\"I want my shop's Instagram orders copied into a spreadsheet. Budget $900, can start now.\\\", \\\"stated_budget_usd\\\": \\\"900\\\", \\\"free_email_domain\\\": false, \\\"budget_max_usd\\\": 900, \\\"budget_at_least_5k\\\": false, \\\"company_size_band\\\": \\\"micro(<10)\\\"}\"}, {\"role\": \"assistant\", \"content\": \"{\\\"category\\\": \\\"Warm\\\", \\\"score\\\": 3, \\\"rationale\\\": \\\"Clear small automation (Instagram orders to spreadsheet) and ready to start, but $900 budget is limited.\\\"}\"}, {\"role\": \"user\", \"content\": \"{\\\"company\\\": \\\"x\\\", \\\"title\\\": \\\"\\\", \\\"industry\\\": \\\"\\\", \\\"source\\\": \\\"Website form\\\", \\\"message\\\": \\\"buy cheap watches click here\\\", \\\"stated_budget_usd\\\": \\\"0\\\", \\\"free_email_domain\\\": true, \\\"budget_max_usd\\\": 0, \\\"budget_at_least_5k\\\": false, \\\"company_size_band\\\": \\\"micro(<10)\\\"}\"}, {\"role\": \"assistant\", \"content\": \"{\\\"category\\\": \\\"Reject\\\", \\\"score\\\": 1, \\\"rationale\\\": \\\"Spam message with no project, no company and a free e-mail domain.\\\"}\"}];\nconst SCHEMA = {\"type\": \"object\", \"additionalProperties\": false, \"properties\": {\"category\": {\"type\": \"string\", \"enum\": [\"Hot\", \"Warm\", \"Nurture\", \"Reject\"]}, \"score\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 5}, \"rationale\": {\"type\": \"string\"}}, \"required\": [\"category\", \"score\", \"rationale\"]};\nconst features = {\n    free_email_domain: free,\n    budget_max_usd: nums.length ? Math.max(...nums) : 0,\n    budget_at_least_5k: nums.length > 0 && Math.min(...nums) >= 5000,\n    company_size_band: emp < 10 ? 'micro(<10)' : emp < 100 ? 'small(10-99)' : emp < 1000 ? 'mid(100-999)' : 'enterprise(1000+)'\n  };\nconst userMsg = JSON.stringify({ company: b.company, title: b.title, industry: b.industry, source: b.source, message: b.message, stated_budget_usd: b.stated_budget_usd, ...features });\nconst request = { model: 'qwen2.5-3b-instruct', temperature: 0.1, max_tokens: 200,\n  messages: [{ role: 'system', content: SYSTEM }, ...SHOTS, { role: 'user', content: userMsg }],\n  response_format: { type: 'json_schema', json_schema: { name: 'lead', strict: true, schema: SCHEMA } } };\nreturn [{ json: { lead: b, features, request } }];"
+      },
+      "id": "f2ad77ee-a717-51cc-a789-58d60ae3be1a",
+      "name": "Compute features",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8081/v1/chat/completions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "512c6cd5-2f19-5fbc-9bc9-5552ef6d8581",
+      "name": "LLM: classify + score",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Compute features').first().json;\nconst feats = prev.features, lead = prev.lead;\nconst raw = $json.choices[0].message.content;\nlet out; const flags = [];\ntry { out = JSON.parse(raw); } catch (e) { out = { category: 'Nurture', score: 2, rationale: 'LLM output not parseable' }; flags.push('unparseable LLM output'); }\nlet { category, score, rationale } = out; score = parseInt(score, 10);\nif (feats.free_email_domain && score > 3) { score = 3; flags.push('capped: free e-mail domain'); }\nif (category === 'Hot' && !feats.budget_at_least_5k) { category = 'Warm'; score = 4; flags.push('downgraded Hot->Warm: stated budget below $5k'); }\nconst band = { Hot: [4,5], Warm: [3,4], Nurture: [2,3], Reject: [1,1] }[category] || [1,5];\nscore = Math.min(Math.max(score, band[0]), band[1]);\nconst rl = (rationale || '').toLowerCase();\nif (rl.includes('free e') && !feats.free_email_domain) flags.push('rationale claims free e-mail domain but domain is a company domain');\nif ((rl.includes('no budget') || rl.includes('no stated budget')) && feats.budget_max_usd > 0) flags.push('rationale says no budget but a budget was stated');\nconst needs_human_review = flags.length > 0 || score === 3;\nreturn [{ json: { lead_id: lead.lead_id, company: lead.company, category, score, rationale, needs_human_review, guardrail_flags: flags, model: $json.model, raw_llm_output: raw } }];"
+      },
+      "id": "080e13c5-c5a5-5c1e-be22-dd1d91cc44c0",
+      "name": "Guardrails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.category }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "136c6c0a-a657-580b-82d5-ae89770dacb9",
+      "name": "Hot lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f881f738-1191-5056-9b0f-012fa9216eea",
+      "name": "Alert sales rep (placeholder: Slack / e-mail node)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9ebca410-507e-53cd-897a-0dc7de608442",
+      "name": "Add to nurture / reject queue (placeholder: Sheets / CRM node)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $('Guardrails').first().json }}",
+        "options": {}
+      },
+      "id": "9d7a12d3-eac0-5b7c-b199-502da7cddedf",
+      "name": "Respond with result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1500,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook: new lead": {
+      "main": [
+        [
+          {
+            "node": "Compute features",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute features": {
+      "main": [
+        [
+          {
+            "node": "LLM: classify + score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM: classify + score": {
+      "main": [
+        [
+          {
+            "node": "Guardrails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardrails": {
+      "main": [
+        [
+          {
+            "node": "Hot lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert sales rep (placeholder: Slack / e-mail node)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add to nurture / reject queue (placeholder: Sheets / CRM node)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert sales rep (placeholder: Slack / e-mail node)": {
+      "main": [
+        [
+          {
+            "node": "Respond with result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to nurture / reject queue (placeholder: Sheets / CRM node)": {
+      "main": [
+        [
+          {
+            "node": "Respond with result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "id": "leadTriageDemo01",
+  "versionId": "7e5ab269-a98b-4233-84b5-3a65aaf850e0"
+}

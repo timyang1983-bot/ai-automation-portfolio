@@ -1,0 +1,6 @@
+{"ts": "2026-12-06T21:39:50", "id": "sneakers", "action": "approve", "override": null, "by": "demo-reviewer"}
+{"ts": "2026-12-06T21:39:50", "id": "watch", "action": "approve", "override": null, "by": "demo-reviewer"}
+{"ts": "2026-12-06T21:39:50", "id": "headphones", "action": "edit", "title": null, "set": []}
+{"ts": "2026-12-06T21:39:50", "id": "headphones", "action": "approve", "override": null, "by": "demo-reviewer"}
+{"ts": "2026-12-06T21:39:50", "id": "bag", "action": "edit", "title": "TERRAVALE Brown Leather Messenger Bag", "set": ["Brand=TERRAVALE"]}
+{"ts": "2026-12-06T21:39:50", "id": "bag", "action": "approve", "override": null, "by": "demo-reviewer"}

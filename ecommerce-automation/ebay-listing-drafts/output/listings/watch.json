@@ -1,0 +1,61 @@
+{
+  "id": "watch",
+  "source_photo": "watch.jpg",
+  "status": "approved",
+  "validation_issues": [],
+  "notes": [
+    "model number not detected - seller may add it"
+  ],
+  "vision_extraction": {
+    "product_type": "Watch",
+    "brand": "Kronos",
+    "model": "",
+    "color": "Silver",
+    "material": "Metal",
+    "visible_text": [
+      "KRONOS",
+      "Automatic",
+      "SWISS",
+      "MADE"
+    ],
+    "notable_features": [
+      "Silver watch case",
+      "Silver bracelet",
+      "Blue dial",
+      "Silver hands",
+      "Silver hour markers",
+      "Automatic movement"
+    ],
+    "confidence": "high"
+  },
+  "listing": {
+    "title": "Kronos Automatic Silver Watch",
+    "description": "This elegant silver watch features an automatic movement, a blue dial, and silver hands and hour markers. It is made in Switzerland. Condition, size and shipping to be confirmed by seller.",
+    "suggested_category": "Watches",
+    "item_specifics": {
+      "Brand": "Kronos",
+      "Type": "Watch",
+      "Color": "Silver",
+      "Material": "Metal"
+    }
+  },
+  "seller_must_provide": {
+    "price": null,
+    "condition": null,
+    "quantity": null,
+    "shipping_profile": null
+  },
+  "meta": {
+    "model": "qwen2.5-vl-3b-instruct",
+    "seconds": {
+      "vision": 7.0,
+      "listing": 4.2
+    },
+    "created": "2026-12-06T21:39:39"
+  },
+  "approval": {
+    "by": "demo-reviewer",
+    "at": "2026-12-06T21:39:50",
+    "override": null
+  }
+}

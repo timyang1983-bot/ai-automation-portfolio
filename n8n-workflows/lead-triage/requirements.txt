@@ -1,0 +1,4 @@
+# Third-party packages loaded when build_workflow.py imports lead_scorer
+# from ../../ai-agents/lead-scoring-agent.
+langgraph
+requests

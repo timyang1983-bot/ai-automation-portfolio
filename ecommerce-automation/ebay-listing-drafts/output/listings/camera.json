@@ -1,0 +1,56 @@
+{
+  "id": "camera",
+  "source_photo": "camera.jpg",
+  "status": "needs_edit",
+  "validation_issues": [
+    "unverifiable feature claims (not visible in photo): digital, leather"
+  ],
+  "notes": [],
+  "vision_extraction": {
+    "product_type": "Compact Digital Camera",
+    "brand": "Lumiera",
+    "model": "M35",
+    "color": "Black",
+    "material": "Leather",
+    "visible_text": [
+      "LUMIERA",
+      "M35",
+      "LUMIERA",
+      "40mm 1:2.8",
+      "∞ - 0.8m"
+    ],
+    "notable_features": [
+      "40mm lens",
+      "Infinity to 0.8 meter focus range",
+      "Black leather body",
+      "Silver accents"
+    ],
+    "confidence": "high"
+  },
+  "listing": {
+    "title": "Lumiera M35 Black Leather Compact Digital Camera",
+    "description": "This Lumiera M35 camera features a 40mm lens with an infinity to 0.8 meter focus range. It has a black leather body with silver accents. Please confirm condition, size, and shipping to the seller.",
+    "suggested_category": "Compact Digital Cameras",
+    "item_specifics": {
+      "Brand": "Lumiera",
+      "Model": "M35",
+      "Type": "Compact Digital Camera",
+      "Color": "Black",
+      "Material": "Leather"
+    }
+  },
+  "seller_must_provide": {
+    "price": null,
+    "condition": null,
+    "quantity": null,
+    "shipping_profile": null
+  },
+  "meta": {
+    "model": "qwen2.5-vl-3b-instruct",
+    "seconds": {
+      "vision": 8.7,
+      "listing": 5.0
+    },
+    "created": "2026-12-06T21:38:49"
+  }
+}

@@ -1,0 +1,21 @@
+lead_id,company,category,score,rationale,needs_human_review,guardrail_flags,seconds
+L001,Northwind Logistics (SAMPLE),Hot,5,"Concrete dispatch team re-keying process, $25k-$40k budget and Q1 timeline from VP Operations.",False,,8.7
+L002,Brightleaf Dental Group (SAMPLE),Warm,3,"Clear need for appointment reminders and intake forms automation, but budget is unclear and not at least $5k.",True,,3.0
+L003,gmail user,Reject,1,"Spam message with no project, no company and a free e-mail domain.",False,,2.5
+L004,Helio Solar Installers (SAMPLE),Hot,5,Concrete sales lead automation need with a $15k budget and a 1-month timeline from a head of sales.,False,,3.3
+L005,Orchid Boutique (SAMPLE),Warm,3,"Clear need (faster eBay listings from photos) and $500 budget, but no defined timeline.",True,,2.6
+L006,Quantum Leap SEO Agency,Reject,1,Unethical link-building pitch with no project or budget.,False,,2.3
+L007,Meridian Insurance Brokers (SAMPLE),Hot,5,"Concrete process (800 inbound quote emails weekly), $30k budget and a 6-week timeline from a COO.",False,,3.1
+L008,Student Project,Reject,1,Request for free work from a student.,False,,1.8
+L009,Cedar & Pine Furniture (SAMPLE),Hot,5,"Concrete supplier price list automation need, $6-8k budget and a 2-month timeline from an e-commerce manager.",False,,2.8
+L010,Atlas Freight Forwarders (SAMPLE),Nurture,2,"Exploring AI document processing for bills of lading, no budget allocated yet.",False,,2.7
+L011,Pixel Pals,Reject,1,"Spam message with no project, no company and a free e-mail domain.",False,,2.5
+L012,Summit Property Mgmt (SAMPLE),Hot,5,"Concrete tenant maintenance requests need, $8k budget and a 1-month timeline from an operations lead.",False,,2.9
+L013,Lumen Education Co (SAMPLE),Hot,5,"Concrete student Q&A chatbot need from CEO, $10k budget and open to a pilot within 3 months.",False,,3.2
+L014,Redwood Capital (SAMPLE),Reject,1,Spam request for scraping LinkedIn profiles with fake personas.,False,,2.2
+L015,FreshCart Grocers (SAMPLE),Warm,3,"Clear need for order confirmations automation and $800 budget, but no company title or industry.",True,,2.8
+L016,Vector Robotics (SAMPLE),Hot,5,Concrete support inbox automation need with a $20k budget and a 3-week timeline from an engineering manager.,False,,2.9
+L017,Anon,Reject,1,"Test message with no project, no company and a free e-mail domain.",False,,2.2
+L018,Harbor Legal Partners (SAMPLE),Hot,5,"Concrete contract summarisation need from a partner, $12k budget and confidentiality requirements.",False,,2.5
+L019,GreenGrid Utilities (SAMPLE),Nurture,2,Exploring AI automation with no defined project and no budget or timeline.,False,,2.5
+L020,Nova Fitness Studios (SAMPLE),Warm,3,"Concrete sign-up automation need from a founder, $2,500 budget and ready to start.",True,,2.8
